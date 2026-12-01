@@ -1,0 +1,43 @@
+[package]
+name = "macos-shell"
+version = "0.1.0"
+description = "macOS-style Desktop Shell, Dock, Menu Bar, Spotlight & Finder for Windows"
+authors = ["MacWin Shell"]
+edition = "2021"
+
+[lib]
+name = "macos_shell_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+trash = "5"
+base64 = "0.22"
+dirs = "6"
+window-vibrancy = "0.5"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_System_Power",
+    "Win32_System_Threading",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Com",
+    "Win32_System_Registry",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_FileSystem",
+    "Win32_Networking_WinInet",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+]
